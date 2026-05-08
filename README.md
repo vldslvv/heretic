@@ -114,6 +114,18 @@ greater control. Run `heretic --help` to see available command-line options,
 or look at [`config.default.toml`](config.default.toml) if you prefer to use
 a configuration file.
 
+To extend the default "harmless"/"harmful" prompt datasets with your own prompts,
+use `heretic-prepare-prompts`. The command downloads Heretic's default prompt
+datasets, appends custom prompts, deduplicates them, and writes local datasets
+plus a ready-to-use prompt config:
+
+```
+heretic-prepare-prompts --output-dir prompts --good good.txt --bad bad.txt
+```
+
+See [`src/heretic/prompt_tools/prepare.README.md`](src/heretic/prompt_tools/prepare.README.md)
+for the full workflow.
+
 At the start of a program run, Heretic benchmarks the system to determine
 the optimal batch size to make the most of the available hardware.
 On an RTX 3090, with the default configuration, decensoring Llama-3.1-8B-Instruct

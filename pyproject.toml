@@ -68,6 +68,8 @@ Changelog = "https://github.com/p-e-w/heretic/releases"
 
 [project.scripts]
 heretic = "heretic.main:main"
+heretic-generate-prompts = "heretic.prompt_tools.generate:main"
+heretic-prepare-prompts = "heretic.prompt_tools.prepare:main"
 
 [build-system]
 requires = ["uv_build>=0.8.11,<0.9.0"]
